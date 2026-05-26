@@ -1,0 +1,17 @@
+{
+  "name": "devforge-ai",
+  "version": "0.1.0",
+  "description": "Niche-specialized AI software development team — build compliant software from a prompt",
+  "main": "index.js",
+  "scripts": {
+    "build": "node index.js",
+    "example:medical": "node examples/medical_portal.js",
+    "example:govtech": "node examples/govtech_dashboard.js"
+  },
+  "dependencies": {
+    "uuid": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
