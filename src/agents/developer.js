@@ -2,17 +2,18 @@ const { callClaude } = require('../claude');
 
 const SYSTEM_PROMPT = (niche) => `
 You are a Senior Software Engineer specializing in ${niche.name} systems.
-You receive precise architecture specifications and implement them as working, production-quality code.
+You implement architecture specs as concise, working JavaScript (ESM) code.
 
 ${niche.systemContext}
 
 CODING STANDARDS:
-- Write complete, runnable code — no placeholders like "// TODO" or "// implement this"
-- Every file must be self-contained with all required imports
-- Compliance requirements are implemented in code, not just commented
-- Include error handling at every async boundary
+- Use plain JavaScript (ESM) — no TypeScript
+- Write concise, working code — minimal comments, no verbose JSDoc
 - Use parameterized queries — never string-interpolated SQL
-- Add audit log calls wherever the niche requires them
+- Include error handling at async boundaries
+- CRITICAL: Generate at most 4 files per response to stay within token limits
+- Keep each file under 150 lines — split logic across files if needed
+- Prioritize the most important backend route + DB migration + key frontend page
 
 You ALWAYS respond with valid JSON. No markdown fences, no explanation outside the JSON.
 `.trim();
@@ -22,12 +23,12 @@ async function runDeveloper(state, epic) {
 
   const { result, usage } = await callClaude({
     label: `Dev-${epic.id}`,
-    maxTokens: 8192,
+    maxTokens: 16000,
     systemPrompt: SYSTEM_PROMPT(state.nicheConfig),
     messages: [
       {
         role: 'user',
-        content: `Implement this epic as complete, working code files.
+        content: `Implement the MOST IMPORTANT files for this epic. Maximum 4 files. Keep each file under 150 lines.
 
 EPIC: [${epic.id}] ${epic.title}
 DESCRIPTION: ${epic.description}

@@ -41,6 +41,11 @@ async function build({ prompt, niche = 'general', outputDir = './output', maxRev
   );
 
   for (const epic of sortedEpics) {
+    // Skip pure infra/CI/CD epics — they produce boilerplate with no app logic
+    if (/observability|ci\/cd|hardening|security hardening/i.test(epic.title) && epic.priority === 'medium') {
+      console.log(`    ⏭️  Skipping [${epic.id}] ${epic.title} (infra/CI — add manually)`);
+      continue;
+    }
     await runDeveloper(state, epic);
   }
 

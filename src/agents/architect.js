@@ -25,11 +25,12 @@ async function runBackendArchitect(state) {
 
   const { result, usage } = await callClaude({
     label: 'BackendArchitect',
+    maxTokens: 16000,
     systemPrompt: BACKEND_SYSTEM(state.nicheConfig),
     messages: [
       {
         role: 'user',
-        content: `Design the complete backend architecture for this project.
+        content: `Design the complete backend architecture for this project. Be concise: keep all description/notes fields under 60 characters. Limit to the essential tables and endpoints only.
 
 PROJECT: ${state.ctoDecisions.projectTitle}
 DESCRIPTION: ${state.ctoDecisions.description}
@@ -113,6 +114,7 @@ async function runFrontendArchitect(state) {
 
   const { result, usage } = await callClaude({
     label: 'FrontendArchitect',
+    maxTokens: 16000,
     systemPrompt: FRONTEND_SYSTEM(state.nicheConfig),
     messages: [
       {

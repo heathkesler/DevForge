@@ -15,6 +15,7 @@ async function runCTO(state) {
 
   const { result, usage } = await callClaude({
     label: 'CTO',
+    maxTokens: 16000,
     systemPrompt: SYSTEM_PROMPT(state.nicheConfig),
     messages: [
       {
@@ -26,6 +27,7 @@ ${state.prompt}
 
 NICHE: ${state.nicheConfig.name}
 COMPLIANCE FRAMEWORKS: ${state.nicheConfig.complianceFrameworks.join(', ')}
+IMPORTANT: Produce no more than 6 epics. Consolidate related features. Keep all string values concise (under 80 chars). Keep task arrays to 2-3 items max.
 DEFAULT TECH STACK:
 ${JSON.stringify(state.nicheConfig.techDefaults, null, 2)}
 
@@ -52,9 +54,9 @@ Return this exact JSON structure:
       "title": "Epic title",
       "description": "What this epic delivers",
       "priority": "high|medium|low",
-      "backendTasks": ["specific backend implementation tasks"],
-      "frontendTasks": ["specific frontend implementation tasks"],
-      "complianceTasks": ["specific compliance items this epic must address"]
+      "backendTasks": ["task 1", "task 2"],
+      "frontendTasks": ["task 1", "task 2"],
+      "complianceTasks": ["compliance item"]
     }
   ],
   "architectureGuidance": {

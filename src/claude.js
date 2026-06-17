@@ -1,4 +1,4 @@
-const MODEL = process.env.DEVFORGE_MODEL || 'claude-sonnet-4-20250514';
+const MODEL = process.env.DEVFORGE_MODEL || 'claude-sonnet-4-6';
 const MAX_RETRIES = 2;
 
 async function callClaude({ systemPrompt, messages, maxTokens = 8192, label = 'Agent' }) {
